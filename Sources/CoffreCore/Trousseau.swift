@@ -2,9 +2,11 @@ import Foundation
 import Security
 
 /// Une clé rangée dans le Trousseau : son nom et sa catégorie (jamais sa valeur).
-public struct CleItem: Equatable, Sendable {
+public struct CleItem: Equatable, Sendable, Identifiable {
     public let name: String
     public let category: String
+
+    public var id: String { name }
 
     public init(name: String, category: String) {
         self.name = name
