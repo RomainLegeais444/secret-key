@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>CFBundleIdentifier</key><string>fr.liberum.coffre</string>
-  <key>CFBundleName</key><string>Liberum Coffre</string>
-  <key>CFBundleDisplayName</key><string>Liberum Coffre</string>
+  <key>CFBundleIdentifier</key><string>app.secretkey.mac</string>
+  <key>CFBundleName</key><string>Secret Key</string>
+  <key>CFBundleDisplayName</key><string>Secret Key</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundleExecutable</key><string>Coffre</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>2.0</string>
-  <key>CFBundleVersion</key><string>2</string>
+  <key>CFBundleShortVersionString</key><string>2.1</string>
+  <key>CFBundleVersion</key><string>3</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
   <key>NSHighResolutionCapable</key><true/>
-  <key>NSHumanReadableCopyright</key><string>Liberum Studio</string>
+  <key>NSHumanReadableCopyright</key><string>Secret Key</string>
 </dict></plist>

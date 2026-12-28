@@ -43,7 +43,7 @@ func aide() {
       cle supprimer NOM                supprime (demande confirmation)
       cle env NOM...                   lignes export (usage : eval "$(cle env OPENAI_API_KEY)")
       cle lancer NOM... -- commande    lance une commande avec ces clés
-      cle ouvrir                       ouvre l'interface Coffre
+      cle ouvrir                       ouvre l'interface Secret Key
     """)
 }
 
@@ -130,7 +130,7 @@ do {
     case "ouvrir":
         let processus = Process()
         processus.executableURL = URL(fileURLWithPath: "/usr/bin/open")
-        processus.arguments = ["-b", "fr.liberum.coffre"]
+        processus.arguments = ["-b", "app.secretkey.mac"]
         try processus.run()
         processus.waitUntilExit()
 

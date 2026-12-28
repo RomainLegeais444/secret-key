@@ -45,7 +45,7 @@ struct VerrouView: View {
 
     var body: some View {
         ContentUnavailableView {
-            Label("Coffre est verrouillé", systemImage: "lock.fill")
+            Label("Secret Key est verrouillé", systemImage: "lock.fill")
         } description: {
             Text("Touch ID ou le mot de passe du Mac pour voir vos clés.")
         } actions: {

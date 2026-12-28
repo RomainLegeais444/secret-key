@@ -64,11 +64,11 @@ final class CoffreModele {
         let contexte = LAContext()
         var erreur: NSError?
         guard contexte.canEvaluatePolicy(.deviceOwnerAuthentication, error: &erreur) else {
-            message = "Ce Mac ne peut pas vérifier votre identité. Coffre reste verrouillé."
+            message = "Ce Mac ne peut pas vérifier votre identité. Secret Key reste verrouillé."
             return
         }
         do {
-            let ok = try await contexte.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Ouvrir Coffre")
+            let ok = try await contexte.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Ouvrir Secret Key")
             if ok {
                 verrouille = false
                 charger()

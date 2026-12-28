@@ -1,12 +1,12 @@
 #!/bin/bash
-# Assemble build/Liberum Coffre.app : l'appli et la commande cle dans MacOS, signature ad hoc.
+# Assemble build/Secret Key.app : l'appli et la commande cle dans MacOS, signature ad hoc.
 # Usage : scripts/bundle.sh [debug|release]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 config="${1:-release}"
 swift build -c "$config" --product Coffre
 swift build -c "$config" --product cle
-app="build/Liberum Coffre.app"
+app="build/Secret Key.app"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp Resources-Info.plist "$app/Contents/Info.plist"
