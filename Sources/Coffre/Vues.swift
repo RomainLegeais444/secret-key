@@ -47,7 +47,7 @@ struct VerrouView: View {
         ContentUnavailableView {
             Label("Secret Key est verrouillé", systemImage: "lock.fill")
         } description: {
-            Text("Touch ID ou le mot de passe du Mac pour voir vos clés.")
+            Text("Touch ID ou le mot de passe du Mac pour voir tes clés.")
         } actions: {
             Button("Déverrouiller") {
                 Task { await modele.deverrouiller() }
@@ -121,6 +121,9 @@ struct BarreLaterale: View {
                     Label(categorie, systemImage: "folder")
                         .badge(modele.nombre(dans: categorie))
                         .tag(Optional(categorie))
+                        .dropDestination(for: String.self) { noms, _ in
+                            modele.classer(noms, dans: categorie)
+                        }
                 }
             }
         }
@@ -150,6 +153,7 @@ struct ListeCles: View {
                     }
                     .padding(.vertical, 2)
                     .tag(cle.name)
+                    .draggable(cle.name)
                 }
                 .listStyle(.inset)
             }
@@ -185,7 +189,7 @@ struct DetailCle: View {
                     Button {
                         modele.copier(cle.name)
                     } label: {
-                        Label("Copier", systemImage: "doc.on.doc")
+                        Label(modele.copiee == cle.name ? "Copiée" : "Copier", systemImage: modele.copiee == cle.name ? "checkmark" : "doc.on.doc")
                     }
                     .keyboardShortcut("c", modifiers: [.command, .shift])
 

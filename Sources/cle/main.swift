@@ -16,7 +16,7 @@ func erreur(_ message: String) -> Never {
 func trouveErreur(_ e: Error) -> String {
     switch e as? CoffreError {
     case .introuvable(let nom)?: return "clé « \(nom) » introuvable."
-    case .existe(let nom)?: return "« \(nom) » existe déjà. Utilise « cle classer » ou supprime-la d'abord."
+    case .existe(let nom)?: return "« \(nom) » existe déjà."
     case .nomInvalide?: return "nom vide ou trop long."
     case .valeurVide?: return "valeur vide, rien enregistré."
     case .trousseau(let statut)?: return "erreur du Trousseau (\(statut))."
@@ -84,6 +84,14 @@ do {
 
     case "ajouter":
         guard let nom = reste.first else { erreur("usage : cle ajouter NOM [catégorie]") }
+        let propre = try Trousseau.nomValide(nom)
+        if trousseau.existe(propre) {
+            print("« \(propre) » existe : sa valeur sera remplacée.")
+            let nouvelle = lire("Nouvelle valeur de « \(propre) » (saisie invisible) : ")
+            try trousseau.modifier(nom: propre, valeur: nouvelle, categorie: reste.count > 1 ? reste[1] : nil)
+            print("« \(propre) » remplacée.")
+            break
+        }
         let categorie = reste.count > 1 ? reste[1] : Trousseau.categorieParDefaut
         let valeur = lire("Valeur de « \(nom) » (saisie invisible) : ")
         try trousseau.ajouter(nom: nom, valeur: valeur, categorie: categorie)
@@ -130,7 +138,14 @@ do {
     case "ouvrir":
         let processus = Process()
         processus.executableURL = URL(fileURLWithPath: "/usr/bin/open")
-        processus.arguments = ["-b", "app.secretkey.mac"]
+        // L'appli qui contient cette commande, sinon celle que le Mac connaît.
+        let appli = Bundle.main.executableURL?.resolvingSymlinksInPath()
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        if let appli, appli.pathExtension == "app" {
+            processus.arguments = [appli.path]
+        } else {
+            processus.arguments = ["-b", "app.secretkey.mac"]
+        }
         try processus.run()
         processus.waitUntilExit()
 

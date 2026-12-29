@@ -10,7 +10,7 @@ import Observation
 @Observable
 final class CoffreModele {
     static let delaiPressePapier: Duration = .seconds(30)
-    static let delaiVerrouillage: TimeInterval = 300
+    static let delaiVerrouillage: TimeInterval = 120
 
     let trousseau = Trousseau()
 
@@ -21,7 +21,12 @@ final class CoffreModele {
     var verrouille = true
     var message: String?
 
+    /// Nom de la dernière clé copiée, pour la confirmation dans la fiche.
+    var copiee: String?
+
+    private var copieEnAttente: Int?
     private var inactifDepuis: Date?
+    private var minuterieVerrou: Task<Void, Never>?
     private var observateurs: [NSObjectProtocol] = []
 
     init() {
@@ -36,15 +41,28 @@ final class CoffreModele {
         #endif
         let centre = NotificationCenter.default
         observateurs.append(centre.addObserver(forName: NSApplication.didResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.inactifDepuis = Date() }
+            MainActor.assumeIsolated {
+                self?.inactifDepuis = Date()
+                self?.minuterieVerrou = Task {
+                    try? await Task.sleep(for: .seconds(CoffreModele.delaiVerrouillage))
+                    if !Task.isCancelled { self?.verrouiller() }
+                }
+            }
         })
         observateurs.append(centre.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
                 guard let self else { return }
+                self.minuterieVerrou?.cancel()
                 if let depuis = self.inactifDepuis, Date().timeIntervalSince(depuis) > CoffreModele.delaiVerrouillage {
                     self.verrouiller()
                 }
                 self.inactifDepuis = nil
+            }
+        })
+        // Quitter avant les 30 secondes ne doit pas laisser la clé dans le presse-papier.
+        observateurs.append(centre.addObserver(forName: NSApplication.willTerminateNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                if let compteur = self?.copieEnAttente { Outils.effacerSiInchange(compteur: compteur) }
             }
         })
         observateurs.append(NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.screensDidSleepNotification, object: nil, queue: .main) { [weak self] _ in
@@ -64,7 +82,7 @@ final class CoffreModele {
         let contexte = LAContext()
         var erreur: NSError?
         guard contexte.canEvaluatePolicy(.deviceOwnerAuthentication, error: &erreur) else {
-            message = "Ce Mac ne peut pas vérifier votre identité. Secret Key reste verrouillé."
+            message = "Ce Mac ne peut pas vérifier ton identité. Secret Key reste verrouillé."
             return
         }
         do {
@@ -116,10 +134,16 @@ final class CoffreModele {
     func copier(_ nom: String) {
         guard let texte = valeur(de: nom) else { return }
         let compteur = Outils.copierMasque(texte)
-        message = "« \(nom) » copiée. Elle sera effacée du presse-papier dans 30 secondes."
+        copieEnAttente = compteur
+        copiee = nom
         Task {
             try? await Task.sleep(for: CoffreModele.delaiPressePapier)
             Outils.effacerSiInchange(compteur: compteur)
+            // Une copie plus récente garde son propre délai.
+            if copieEnAttente == compteur {
+                copieEnAttente = nil
+                copiee = nil
+            }
         }
     }
 
@@ -146,6 +170,12 @@ final class CoffreModele {
             message = messageErreur(error)
             return false
         }
+    }
+
+    /// Glisser une clé sur une catégorie. Refuse un texte qui n'est pas une clé connue.
+    func classer(_ noms: [String], dans categorie: String) -> Bool {
+        guard let nom = noms.first, cles.contains(where: { $0.name == nom }) else { return false }
+        return modifier(nom: nom, valeur: nil, categorie: categorie)
     }
 
     func supprimer(_ nom: String) {

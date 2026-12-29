@@ -87,8 +87,8 @@ public final class Trousseau {
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
             kSecAttrAccount as String: propre,
-            kSecAttrLabel as String: "MDP : \(propre)",
-            kSecAttrDescription as String: "Clé API (MDP)",
+            kSecAttrLabel as String: "Secret Key : \(propre)",
+            kSecAttrDescription as String: "Clé API (Secret Key)",
             kSecAttrComment as String: Trousseau.categorie(categorie),
             kSecValueData as String: Data(valeur.utf8),
             // Accessible seulement quand le Mac est déverrouillé, jamais copié vers un autre appareil.
