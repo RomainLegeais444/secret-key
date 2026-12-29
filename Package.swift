@@ -12,6 +12,6 @@ let package = Package(
         .target(name: "CoffreCore"),
         .executableTarget(name: "Coffre", dependencies: ["CoffreCore"]),
         .executableTarget(name: "cle", dependencies: ["CoffreCore"]),
-        .testTarget(name: "CoffreCoreTests", dependencies: ["CoffreCore"]),
+        .testTarget(name: "CoffreCoreTests", dependencies: ["CoffreCore", "Coffre", "cle"]),
     ]
 )

@@ -47,7 +47,7 @@ struct VerrouView: View {
         ContentUnavailableView {
             Label("Secret Key est verrouillé", systemImage: "lock.fill")
         } description: {
-            Text("Touch ID ou le mot de passe du Mac pour voir tes clés.")
+            Text("Pose ton doigt sur Touch ID pour voir tes clés.")
         } actions: {
             Button("Déverrouiller") {
                 Task { await modele.deverrouiller() }

@@ -13,6 +13,7 @@ final class CoffreModele {
     static let delaiVerrouillage: TimeInterval = 120
 
     let trousseau = Trousseau()
+    private let lecteur = Lecteur()
 
     var cles: [CleItem] = []
     var categorie: String?
@@ -77,16 +78,20 @@ final class CoffreModele {
         selection = nil
     }
 
-    /// Touch ID ou mot de passe du Mac.
+    /// Touch ID seul quand il est disponible ; mot de passe du Mac seulement sinon
+    /// (écran fermé, empreinte bloquée après plusieurs échecs, Mac sans Touch ID).
     func deverrouiller() async {
         let contexte = LAContext()
+        contexte.localizedFallbackTitle = ""
         var erreur: NSError?
-        guard contexte.canEvaluatePolicy(.deviceOwnerAuthentication, error: &erreur) else {
+        let regle: LAPolicy = contexte.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &erreur)
+            ? .deviceOwnerAuthenticationWithBiometrics : .deviceOwnerAuthentication
+        guard contexte.canEvaluatePolicy(regle, error: &erreur) else {
             message = "Ce Mac ne peut pas vérifier ton identité. Secret Key reste verrouillé."
             return
         }
         do {
-            let ok = try await contexte.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Ouvrir Secret Key")
+            let ok = try await contexte.evaluatePolicy(regle, localizedReason: "Ouvrir Secret Key")
             if ok {
                 verrouille = false
                 charger()
@@ -123,7 +128,7 @@ final class CoffreModele {
 
     func valeur(de nom: String) -> String? {
         do {
-            return try trousseau.valeur(de: nom)
+            return try lecteur.valeur(de: nom)
         } catch {
             message = messageErreur(error)
             return nil
@@ -150,7 +155,7 @@ final class CoffreModele {
     @discardableResult
     func ajouter(nom: String, valeur: String, categorie: String) -> Bool {
         do {
-            try trousseau.ajouter(nom: nom, valeur: valeur, categorie: categorie)
+            try lecteur.ajouter(nom: nom, valeur: valeur, categorie: categorie)
             charger()
             selection = try? Trousseau.nomValide(nom)
             return true
@@ -163,7 +168,7 @@ final class CoffreModele {
     @discardableResult
     func modifier(nom: String, valeur: String?, categorie: String) -> Bool {
         do {
-            try trousseau.modifier(nom: nom, valeur: valeur, categorie: categorie)
+            try lecteur.modifier(nom: nom, valeur: valeur, categorie: categorie)
             charger()
             return true
         } catch {
@@ -180,7 +185,7 @@ final class CoffreModele {
 
     func supprimer(_ nom: String) {
         do {
-            try trousseau.supprimer(nom: nom)
+            try lecteur.supprimer(nom: nom)
             if selection == nom { selection = nil }
             charger()
         } catch {
@@ -194,7 +199,7 @@ final class CoffreModele {
         case .existe(let nom)?: return "« \(nom) » existe déjà."
         case .nomInvalide?: return "Donne un nom (100 caractères au plus)."
         case .valeurVide?: return "La valeur ne peut pas être vide."
-        case .trousseau?: return "Le Trousseau du Mac n'a pas répondu. Réessaie."
+        case .trousseau?: return "Le Trousseau du Mac n'a pas donné accès. Réessaie et choisis « Toujours autoriser »."
         default: return "Une erreur est survenue."
         }
     }
