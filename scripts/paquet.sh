@@ -7,7 +7,8 @@ scripts/bundle.sh release universel
 app="build/Secret Key.app"
 codesign --verify --deep --strict "$app"
 for programme in Coffre cle; do
-  lipo "$app/Contents/MacOS/$programme" -verify_arch arm64 x86_64
+  puces="$(lipo -archs "$app/Contents/MacOS/$programme")"
+  [[ "$puces" == *arm64* && "$puces" == *x86_64* ]] || { echo "$programme : puces manquantes ($puces)"; exit 1; }
 done
 sortie="build/telechargement"
 rm -rf "$sortie" build/dmg

@@ -20,19 +20,23 @@ Elle n'a ni compte, ni serveur, ni statistiques : son code ne fait aucune connex
 
 Il faut macOS 14 ou plus récent, sur un Mac à puce Apple ou Intel.
 
-### Le plus rapide : une ligne dans le terminal
+### Avec Claude Code ou Codex
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/RomainLegeais444/secret-key/main/installer.sh | bash
+Colle cette phrase dans Claude Code ou Codex, sur ton Mac :
+
+```text
+Installe Secret Key sur mon Mac depuis https://github.com/RomainLegeais444/secret-key en suivant son fichier AGENTS.md.
 ```
 
-L'appli arrive dans Applications, avec la commande `cle`. Tu peux [lire le script](installer.sh) avant de le lancer.
+L'IA installe l'appli et la commande `cle`, puis ouvre Secret Key. Ajoute tes clés dans l'appli, jamais dans la conversation.
 
-### Sans terminal
+### À la main
 
 1. Télécharge [Secret-Key.dmg](https://github.com/RomainLegeais444/secret-key/releases/latest/download/Secret-Key.dmg) et ouvre-le.
 2. Glisse Secret Key dans Applications.
 3. Ouvre l'appli. macOS la bloque la première fois, parce qu'elle n'est pas validée par Apple. Va dans Réglages Système, « Confidentialité et sécurité », et clique sur « Ouvrir quand même ».
+
+Cette façon installe l'appli seule. Pour avoir aussi la commande `cle`, passe par Claude Code ou Codex.
 
 ### Au premier usage
 

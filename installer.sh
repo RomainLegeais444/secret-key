@@ -1,6 +1,6 @@
 #!/bin/bash
-# Installe Secret Key depuis GitHub, sans Xcode ni mot de passe administrateur :
-#   curl -fsSL https://raw.githubusercontent.com/RomainLegeais444/secret-key/main/installer.sh | bash
+# Installe Secret Key depuis GitHub, sans Xcode ni mot de passe administrateur.
+# Lancé par Claude Code ou Codex, en suivant AGENTS.md.
 # Tout est dans une fonction : un téléchargement coupé n'exécute rien.
 set -euo pipefail
 
