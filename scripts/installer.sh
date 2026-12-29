@@ -10,6 +10,7 @@ rm -rf "$app"
 # Déplacée, pas copiée : une seule Secret Key sur le Mac.
 mv "build/Secret Key.app" "$app"
 cmp Resources-AppIcon.icns "$app/Contents/Resources/AppIcon.icns"
+cmp Resources-Assets.car "$app/Contents/Resources/Assets.car"
 codesign --verify --deep --strict "$app"
 mkdir -p "$HOME/.local/bin"
 ln -sfn "$app/Contents/MacOS/cle" "$HOME/.local/bin/cle"
