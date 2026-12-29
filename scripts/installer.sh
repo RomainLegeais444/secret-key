@@ -1,9 +1,9 @@
 #!/bin/bash
 # Fabrique la version livrée, l'installe et contrôle que l'icône installée est bien celle du dépôt.
-# Usage : scripts/installer.sh [dossier] (par défaut ~/Applications)
+# Usage : scripts/installer.sh [dossier] (par défaut /Applications)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-dossier="${1:-$HOME/Applications}"
+dossier="${1:-/Applications}"
 scripts/bundle.sh release
 app="$dossier/Secret Key.app"
 rm -rf "$app"
