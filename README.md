@@ -1,4 +1,4 @@
-<img src="docs/icone.png" width="128" alt="Icône de Secret Key : une touche de clavier percée d'une serrure">
+<img src="docs/presentation.png" alt="Une touche, toutes tes clés. Secret Key range tes clés API dans ton Mac, avec Touch ID. Photo d'un clavier jaune avec une seule touche noire percée d'une serrure.">
 
 # Secret Key
 
@@ -6,12 +6,12 @@ Range tes clés API dans le Trousseau de ton Mac, retrouve-les avec Touch ID et 
 
 *A small native Mac app and command-line tool that keep your API keys in the macOS Keychain. The interface is in French.*
 
+## Ce que fait l'appli
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/appli-sombre.png">
   <img src="docs/appli-clair.png" alt="La fenêtre de Secret Key : les catégories, la liste des clés et la fiche d'une clé, valeur masquée">
 </picture>
-
-## Ce que fait l'appli
 
 - Elle s'ouvre avec Touch ID. Le mot de passe du Mac sert de secours quand l'empreinte n'est pas disponible.
 - Elle classe les clés par catégorie, avec une recherche.
