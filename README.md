@@ -6,6 +6,11 @@ Range tes clés API dans le Trousseau de ton Mac, retrouve-les avec Touch ID et 
 
 *A small native Mac app and command-line tool that keep your API keys in the macOS Keychain. The interface is in French.*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/appli-sombre.png">
+  <img src="docs/appli-clair.png" alt="La fenêtre de Secret Key : les catégories, la liste des clés et la fiche d'une clé, valeur masquée">
+</picture>
+
 ## Ce que fait l'appli
 
 - Elle s'ouvre avec Touch ID. Le mot de passe du Mac sert de secours quand l'empreinte n'est pas disponible.

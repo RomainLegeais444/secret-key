@@ -33,7 +33,7 @@ final class CoffreModele {
     init() {
         #if DEBUG
         // Pour les captures d'écran seulement : compilé hors de la version livrée.
-        if CommandLine.arguments.contains("--sans-verrou") {
+        if CommandLine.arguments.contains("--sans-verrou") || Capture.demo {
             verrouille = false
         }
         if let argument = CommandLine.arguments.first(where: { $0.hasPrefix("--selection=") }) {
@@ -104,6 +104,12 @@ final class CoffreModele {
     // MARK: - Clés
 
     func charger() {
+        #if DEBUG
+        if Capture.demo {
+            cles = Capture.clesInventees
+            return
+        }
+        #endif
         do {
             cles = try trousseau.liste()
         } catch {
